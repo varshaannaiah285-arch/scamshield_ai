@@ -27,7 +27,10 @@ export function UrlAnalysisCard({ urls }: UrlAnalysisCardProps) {
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
         <span>
           Links below were inspected structurally without opening or visiting them.{' '}
-          <strong>Live domain reputation has not been verified.</strong>
+          <strong>
+            Structural analysis does not establish whether a website is genuinely malicious — live
+            domain reputation has not been verified.
+          </strong>
         </span>
       </div>
 

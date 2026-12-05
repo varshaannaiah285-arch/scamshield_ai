@@ -93,17 +93,28 @@ function resolveDecision(
         ai.classification === 'likely_scam' || deterministic.heuristicScore >= 65
           ? 'likely_scam'
           : 'suspicious';
-      const riskLevel: RiskLevel =
-        classification === 'likely_scam' ? 'high' : 'medium';
-      const riskScore = Math.max(
-        deterministic.heuristicScore,
-        Math.round(ai.risk_score),
-        classification === 'likely_scam' ? 75 : 55,
+      const riskScore = Math.min(
+        100,
+        Math.max(
+          deterministic.heuristicScore,
+          Math.round(ai.risk_score),
+          classification === 'likely_scam' ? 75 : 55,
+        ),
       );
+      const hasSevereDirectHarmSignal = deterministic.indicators.some(
+        (i) =>
+          i.category === 'credential_request' || i.category === 'coercive_threat',
+      );
+      const riskLevel: RiskLevel =
+        classification === 'likely_scam'
+          ? riskScore >= 85 || ai.risk_level === 'critical' || hasSevereDirectHarmSignal
+            ? 'critical'
+            : 'high'
+          : 'medium';
       return {
         classification,
         riskLevel,
-        riskScore: Math.min(100, riskScore),
+        riskScore,
         summary: ai.summary,
       };
     }
@@ -148,10 +159,15 @@ function resolveDecision(
 
   // Case 2: Deterministic Fallback (Gemini unavailable / unconfigured / malformed)
   if (deterministic.hasStrongScamSignals) {
+    const score = Math.max(70, deterministic.heuristicScore);
+    const hasSevereSignal = deterministic.indicators.some(
+      (i) =>
+        i.category === 'credential_request' || i.category === 'coercive_threat',
+    );
     return {
       classification: 'likely_scam',
-      riskLevel: 'high',
-      riskScore: Math.max(70, deterministic.heuristicScore),
+      riskLevel: score >= 85 || hasSevereSignal ? 'critical' : 'high',
+      riskScore: score,
       summary:
         'Multiple high-risk scam patterns were found by our rule engine (AI contextual analysis is currently unavailable). Treat this message as highly suspicious.',
     };
@@ -251,8 +267,15 @@ export function buildFinalAssessment(params: {
     ...(aiAnalysis?.suspicious_phrases ?? []),
   ]);
 
+  const rawAiScamType = aiAnalysis?.possible_scam_type?.trim() ?? '';
+  const normalizedAiScamType = /^(?:none|n\/a|na|not applicable|no scam)$/i.test(
+    rawAiScamType,
+  )
+    ? ''
+    : rawAiScamType;
+
   const possibleScamType =
-    aiAnalysis?.possible_scam_type?.trim() ||
+    normalizedAiScamType ||
     deterministic.possibleScamTypes[0] ||
     (decision.classification === 'likely_legitimate'
       ? 'No specific scam pattern identified'

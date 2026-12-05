@@ -13,7 +13,7 @@ import {
 export function HolographicGlobe() {
   return (
     <div
-      className="relative mx-auto flex w-full max-w-[540px] flex-col items-center justify-center py-6 select-none"
+      className="relative mx-auto flex w-full max-w-[580px] flex-col items-center justify-center py-6 select-none"
       aria-hidden="true"
     >
       {/* Ambient cyan radial glow */}
@@ -60,7 +60,7 @@ export function HolographicGlobe() {
         </div>
 
         {/* Central Holographic Globe + Shield + Lock */}
-        <div className="relative flex h-64 w-64 shrink-0 items-center justify-center sm:h-72 sm:w-72">
+        <div className="relative flex h-60 w-60 shrink-0 items-center justify-center xl:h-68 xl:w-68">
           {/* Top orbiting icons */}
           <div className="glass-panel absolute -top-3 left-10 flex h-8 w-8 items-center justify-center rounded-full text-cyan-300">
             <Fingerprint className="h-4 w-4" />

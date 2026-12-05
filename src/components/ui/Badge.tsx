@@ -61,6 +61,8 @@ export function getClassificationMeta(classification: Classification): {
 
 export function getRiskLevelLabel(riskLevel: RiskLevel): string {
   switch (riskLevel) {
+    case 'critical':
+      return 'Critical Risk';
     case 'high':
       return 'High Risk';
     case 'medium':

@@ -8,7 +8,7 @@ export type Classification =
   | 'uncertain'
   | 'likely_legitimate';
 
-export type RiskLevel = 'high' | 'medium' | 'low' | 'unknown';
+export type RiskLevel = 'critical' | 'high' | 'medium' | 'low' | 'unknown';
 
 export type EvidenceSource = 'rule_engine' | 'url_inspector' | 'gemini_ai';
 
@@ -74,7 +74,7 @@ export const GeminiAnalysisSchema = z.object({
     'uncertain',
     'likely_legitimate',
   ]),
-  risk_level: z.enum(['high', 'medium', 'low', 'unknown']),
+  risk_level: z.enum(['critical', 'high', 'medium', 'low', 'unknown']),
   summary: z.string().min(1).max(1000),
   risk_score: z.number().min(0).max(100),
   risk_score_label: z.string().min(1).max(160),

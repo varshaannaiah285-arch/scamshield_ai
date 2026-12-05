@@ -39,7 +39,7 @@ const GEMINI_RESPONSE_SCHEMA: Schema = {
     },
     risk_level: {
       type: Type.STRING,
-      enum: ['high', 'medium', 'low', 'unknown'],
+      enum: ['critical', 'high', 'medium', 'low', 'unknown'],
     },
     summary: { type: Type.STRING },
     risk_score: { type: Type.NUMBER },
@@ -162,7 +162,7 @@ function defaultGetEnv() {
   const rawWindow = Number(process.env.RATE_LIMIT_WINDOW_MS ?? '60000');
   return {
     apiKey: process.env.GEMINI_API_KEY?.trim(),
-    model: process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash',
+    model: process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite',
     rateLimitMax: Number.isFinite(rawMax) && rawMax > 0 ? rawMax : 20,
     rateLimitWindowMs: Number.isFinite(rawWindow) && rawWindow > 0 ? rawWindow : 60000,
   };
@@ -270,7 +270,17 @@ export function createAnalyzeHandler(deps: AnalyzeHandlerDeps = {}) {
         timeoutMs: 15000,
       });
     } catch (err: unknown) {
-      const errMsg = err instanceof Error ? err.message : '';
+      const errMsg = err instanceof Error ? err.message : String(err);
+      const errStatus =
+        typeof err === 'object' && err !== null && 'status' in err
+          ? String((err as { status?: unknown }).status)
+          : 'unknown';
+      const sanitizedErr = env.apiKey
+        ? errMsg.split(env.apiKey).join('[REDACTED]')
+        : errMsg;
+      console.error(
+        `[api/analyze] Gemini failure (model=${env.model}, status=${errStatus}): ${sanitizedErr.slice(0, 300)}`,
+      );
       const isRateLimitError =
         errMsg.includes('429') || errMsg.toLowerCase().includes('quota');
       res.status(isRateLimitError ? 429 : 502).json({

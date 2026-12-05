@@ -47,7 +47,18 @@ describe('Layer 1 Deterministic Engine & Layer 3 Decision Policy', () => {
       aiModelUsed: 'gemini-2.5-flash',
     });
     expect(final.classification).toBe('likely_scam');
-    expect(final.riskLevel).toBe('high');
+    expect(final.riskLevel).toBe('critical');
+
+    const highOnly = buildFinalAssessment({
+      deterministic: runDeterministicAnalysis(
+        'Your parcel is held at customs. Pay Rs 25 redelivery fee at https://bit.ly/3xParcel',
+        'sms',
+      ),
+      aiAnalysis: makeMockGemini({ risk_level: 'high', risk_score: 78 }),
+      aiStatus: 'verified',
+      aiModelUsed: 'gemini-2.5-flash',
+    });
+    expect(highOnly.riskLevel).toBe('high');
   });
 
   it('2. Detects fake courier customs payment scam message', () => {
@@ -185,7 +196,7 @@ describe('Layer 1 Deterministic Engine & Layer 3 Decision Policy', () => {
     });
 
     expect(final.classification).toBe('likely_scam');
-    expect(final.riskLevel).toBe('high');
+    expect(['high', 'critical']).toContain(final.riskLevel);
   });
 });
 

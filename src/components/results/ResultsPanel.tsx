@@ -26,12 +26,14 @@ interface ResultsPanelProps {
   assessment: FinalAssessment | null;
   analyzedMessage: string;
   apiError: AnalyzeApiError | null;
+  isHistoryPreview?: boolean;
 }
 
 export function ResultsPanel({
   assessment,
   analyzedMessage,
   apiError,
+  isHistoryPreview = false,
 }: ResultsPanelProps) {
   if (!assessment && !apiError) {
     return null;
@@ -60,7 +62,9 @@ export function ResultsPanel({
 
   const meta = getClassificationMeta(assessment.classification);
   const isHighRisk =
-    assessment.classification === 'likely_scam' || assessment.riskLevel === 'high';
+    assessment.classification === 'likely_scam' ||
+    assessment.riskLevel === 'high' ||
+    assessment.riskLevel === 'critical';
 
   return (
     <section
@@ -220,6 +224,7 @@ export function ResultsPanel({
           </h4>
           <p className="mt-1 mb-3 text-xs text-slate-400">
             Key words or links that triggered warning rules or AI concern are highlighted below.
+            {isHistoryPreview ? ' (Showing masked preview saved in local history.)' : ''}
           </p>
           <HighlightedMessage
             message={analyzedMessage}

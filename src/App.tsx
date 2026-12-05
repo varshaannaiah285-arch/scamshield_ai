@@ -38,6 +38,7 @@ export function App() {
     loadHistory(),
   );
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [isHistoryPreview, setIsHistoryPreview] = useState(false);
 
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -83,6 +84,7 @@ export function App() {
       );
 
       setAnalyzedMessage(check.message);
+      setIsHistoryPreview(false);
       setAssessment(result.assessment);
       setApiError(result.error);
 
@@ -115,6 +117,7 @@ export function App() {
     setApiError(null);
     setAssessment(null);
     setAnalyzedMessage('');
+    setIsHistoryPreview(false);
     setIsLoading(false);
   }, []);
 
@@ -129,6 +132,7 @@ export function App() {
     setChannel(entry.channel);
     setAssessment(entry.assessment);
     setAnalyzedMessage(entry.messagePreview);
+    setIsHistoryPreview(true);
     setApiError(null);
     setValidationError(null);
     scrollToSection('analysis-results');
@@ -173,6 +177,7 @@ export function App() {
           assessment={assessment}
           analyzedMessage={analyzedMessage}
           apiError={apiError}
+          isHistoryPreview={isHistoryPreview}
         />
 
         <SafetyEducation />

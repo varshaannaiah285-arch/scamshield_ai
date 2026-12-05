@@ -61,7 +61,7 @@ export function Navbar({
               key={link.id}
               type="button"
               onClick={() => handleLinkClick(link.id)}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-sky-500/10 hover:text-white"
+              className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-sky-500/10 hover:text-white"
             >
               {link.label}
             </button>

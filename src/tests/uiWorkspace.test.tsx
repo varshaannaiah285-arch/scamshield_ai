@@ -91,6 +91,28 @@ describe('ScamShield AI Workspace UI & Accessibility', () => {
     expect(screen.getByText(/no recent checks saved yet/i)).toBeInTheDocument();
   });
 
+  it('Navigates Safety Education tabs and shows India 1930 reporting info', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(
+      screen.getByText(/how phishing & fake kyc scams work/i),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: /clicked a link\?/i }));
+    expect(
+      screen.getByText(/what to do if you already clicked a suspicious link/i),
+    ).toBeInTheDocument();
+
+    const safetySection = screen.getByRole('region', {
+      name: /everyday safety guide/i,
+    });
+    expect(within(safetySection).getByText('1930')).toBeInTheDocument();
+    expect(
+      within(safetySection).getByText('https://cybercrime.gov.in'),
+    ).toBeInTheDocument();
+  });
+
   it('Displays honest setup message when API reports missing GEMINI_API_KEY and renders HTML safely', async () => {
     const user = userEvent.setup();
     const untrustedPayload = 'Reply with your OTP now <img src=x onerror=alert(1)>';

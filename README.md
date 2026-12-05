@@ -103,7 +103,7 @@ ScamShield AI is an explainable, AI-powered SMS and WhatsApp fraud-detection web
 1. User submits an SMS or WhatsApp message from the frontend to `POST /api/analyze`.
 2. `api/analyze.ts` validates input length (`3`–`4000` chars), strips unsafe control characters, enforces per-IP rate limiting, and runs `runDeterministicAnalysis`.
 3. If `GEMINI_API_KEY` is missing, the server returns HTTP `503` (`MISSING_API_KEY`) with `setupRequired: true` and the deterministic pre-check only—never inventing fake AI results.
-4. Otherwise, `api/analyze.ts` builds an injection-resistant prompt wrapping the user message inside `<UNTRUSTED_USER_MESSAGE>` tags and calls Google Gemini (`process.env.GEMINI_MODEL`, defaulting to `gemini-2.5-flash`) with `responseMimeType: "application/json"` and `responseSchema`, a 15-second timeout, and at most 1 controlled retry on transient errors.
+4. Otherwise, `api/analyze.ts` builds an injection-resistant prompt wrapping the user message inside `<UNTRUSTED_USER_MESSAGE>` tags and calls Google Gemini (`process.env.GEMINI_MODEL`, defaulting to `gemini-3.5-flash-lite`) with `responseMimeType: "application/json"` and `responseSchema`, a 15-second timeout, and at most 1 controlled retry on transient errors.
 5. The raw model output is parsed and validated against `GeminiAnalysisSchema` (Zod). Malformed output is rejected cleanly (`502 AI_MALFORMED_OUTPUT`).
 6. `buildFinalAssessment` combines Layer 1 deterministic indicators, URL observations, and validated Gemini output into a transparent assessment.
 
@@ -140,7 +140,7 @@ Set your server-side Google Gemini API key in `.env`:
 
 ```env
 GEMINI_API_KEY=your_actual_gemini_api_key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 RATE_LIMIT_MAX_REQUESTS=20
 RATE_LIMIT_WINDOW_MS=60000
 ```
@@ -179,7 +179,7 @@ All tests in `src/tests/` run offline using deterministic fixtures and mocked Ge
 3. Keep Framework Preset as **Vite** (`buildCommand`: `npm run build`, `outputDirectory`: `dist`).
 4. Add Environment Variables in Vercel Project Settings:
    - `GEMINI_API_KEY` (required for live AI analysis)
-   - `GEMINI_MODEL` (optional, defaults to `gemini-2.5-flash`)
+   - `GEMINI_MODEL` (optional, defaults to `gemini-3.5-flash-lite`)
 5. Deploy. Vercel automatically serves the static frontend from `dist/` and routes `/api/analyze` to `api/analyze.ts`.
 
 ---

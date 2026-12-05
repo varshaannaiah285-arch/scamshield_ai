@@ -56,8 +56,8 @@ export function LandingHero({ onStartAnalyze, onLearnMore }: LandingHeroProps) {
   return (
     <>
       <section id="top" className="pt-8 pb-12 sm:pt-12 sm:pb-16">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-6">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 xl:gap-10">
+          <div className="space-y-6 lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-sky-500/10 px-3.5 py-1.5 text-xs font-semibold text-sky-200">
               <ShieldCheck className="h-4 w-4 text-sky-400" aria-hidden="true" />
               <span>Focused on The Approach Stage &middot; SMS &amp; WhatsApp</span>
@@ -98,7 +98,7 @@ export function LandingHero({ onStartAnalyze, onLearnMore }: LandingHeroProps) {
             </p>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <HolographicGlobe />
           </div>
         </div>
