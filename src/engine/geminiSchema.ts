@@ -3,7 +3,7 @@ import {
   type DeterministicAnalysis,
   type GeminiAnalysisResponse,
   type MessageChannel,
-} from './types';
+} from './types.js';
 
 export const MAX_MESSAGE_LENGTH = 4000;
 export const MIN_MESSAGE_LENGTH = 3;

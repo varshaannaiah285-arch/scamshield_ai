@@ -5,7 +5,7 @@ import type {
   FinalAssessment,
   GeminiAnalysisResponse,
   RiskLevel,
-} from './types';
+} from './types.js';
 
 const SCORE_LABEL = 'Heuristic indicator score, not a probability';
 

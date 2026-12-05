@@ -1,4 +1,4 @@
-import type { UrlFinding } from './types';
+import type { UrlFinding } from './types.js';
 
 const SHORTENER_DOMAINS = new Set([
   'bit.ly',

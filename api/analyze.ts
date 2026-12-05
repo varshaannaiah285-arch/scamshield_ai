@@ -1,13 +1,13 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { GoogleGenAI, Type, type Schema } from '@google/genai';
-import { buildFinalAssessment } from '../src/engine/decisionPolicy';
+import { buildFinalAssessment } from '../src/engine/decisionPolicy.js';
 import {
   buildGeminiPrompt,
   parseAndValidateGeminiOutput,
   validateMessageInput,
-} from '../src/engine/geminiSchema';
-import { runDeterministicAnalysis } from '../src/engine/ruleEngine';
-import type { AnalyzeApiResponse } from '../src/engine/types';
+} from '../src/engine/geminiSchema.js';
+import { runDeterministicAnalysis } from '../src/engine/ruleEngine.js';
+import type { AnalyzeApiResponse } from '../src/engine/types.js';
 
 export interface GeminiGenerator {
   generateJson(params: {

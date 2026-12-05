@@ -2,8 +2,8 @@ import type {
   DeterministicAnalysis,
   DeterministicIndicator,
   MessageChannel,
-} from './types';
-import { analyzeUrlsInMessage } from './urlAnalyzer';
+} from './types.js';
+import { analyzeUrlsInMessage } from './urlAnalyzer.js';
 
 interface RuleDefinition {
   id: string;
